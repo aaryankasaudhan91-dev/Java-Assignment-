@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information System - L.T.C.E. Mumbai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="chamak.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="header">
+            <img src="student_banner.png" alt="Student Banner" class="hero-banner">
+            <div class="badge">🎓 Student Portal 🎓</div>
+            <h1>🧑‍🎓 Student Information Form 👩‍🎓</h1>
+            <p class="subtitle">📝 Enter your personal details to generate your official student profile preview. ⚡</p>
+        </header>
+
+        <div class="card-container">
+            <section class="card form-card" id="formCard">
+                <div class="card-header">
+                    <h2>📋 Enter Details ✏️</h2>
+                </div>
+                <form id="studentForm" onsubmit="showMyInfo(event)">
+                    <div class="form-group">
+                        <label for="userName">👤 Full Name</label>
+                        <input type="text" id="userName" placeholder="e.g. Alex Morgan" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userAge">🎂 Age</label>
+                            <input type="number" id="userAge" placeholder="e.g. 20" min="1" max="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userCourse">📚 Favorite Subject</label>
+                            <input type="text" id="userCourse" placeholder="e.g. Computer Science">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userEmail">📧 Email Address</label>
+                        <input type="email" id="userEmail" placeholder="alex.morgan@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>⚧️ Gender</label>
+                        <div class="radio-options">
+                            <label class="radio-card">
+                                <input type="radio" id="genderMale" name="gender" value="Male" checked>
+                                <span>Male 👨</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" id="genderFemale" name="gender" value="Female">
+                                <span>Female 👩</span>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" id="genderOther" name="gender" value="Other">
+                                <span>Other 👽</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userBio">📝 About Yourself</label>
+                        <textarea id="userBio" rows="3"
+                            placeholder="Share a brief introduction about your goals and interests..."></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">🚀 Submit & View Profile</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">🧹 Clear</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card display-card hidden" id="displayCard">
+                <div class="avatar-header">
+                    <img src="student_avatar.png" alt="Student Profile Avatar" class="profile-avatar">
+                    <div class="avatar-info">
+                        <h2>🎖️ Student Profile Preview ✨</h2>
+                        <span class="status-indicator" id="statusBadge">Verified Entry ✅</span>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="profile-table">
+                        <thead>
+                            <tr>
+                                <th>📋 Detail Field</th>
+                                <th>✨ Submitted Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="field-title">👤 Full Name</td>
+                                <td><span id="outName" class="empty-text">❓ Not provided</span></td>
+                            </tr>
+                            <tr>
+                                <td class="field-title">🎂 Age</td>
+                                <td><span id="outAge" class="empty-text">❓ Not provided</span></td>
+                            </tr>
+                            <tr>
+                                <td class="field-title">📧 Email Address</td>
+                                <td><span id="outEmail" class="empty-text">❓ Not provided</span></td>
+                            </tr>
+                            <tr>
+                                <td class="field-title">📚 Favorite Subject</td>
+                                <td><span id="outCourse" class="empty-text">❓ Not provided</span></td>
+                            </tr>
+                            <tr>
+                                <td class="field-title">⚧️ Gender</td>
+                                <td><span id="outGender" class="empty-text">❓ Not provided</span></td>
+                            </tr>
+                            <tr>
+                                <td class="field-title">📝 About Yourself</td>
+                                <td><span id="outBio" class="empty-text">❓ Not provided</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="button-group" style="margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary" onclick="editDetails()">✏️ Edit Details</button>
+                    <button type="button" class="btn btn-primary" onclick="newSubmission()">➕ New Submission</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-top-container">
+                <div class="footer-col">
+                    <h3>ABOUT THIS PAGE</h3>
+                    <p style="color: #cbd5e1; font-size: 14px; line-height: 1.6;">
+                        This simple website allows students to enter their personal information and view a formatted
+                        student profile card. Made By DeathMaster 💀☠️
+                    </p>
+                </div>
+
+                <div class="footer-col footer-brand">
+                    <div class="brand-logo">
+                        <span>🏫 L.T.C.E.</span>
+                    </div>
+                    <p class="copyright-text">Copyright © Student Info System. All rights reserved.</p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <div class="bottom-box">
+                    <h4>CONNECT WITH US</h4>
+                    <div class="social-icons">
+                        <a href="https://www.linkedin.com/in/aaryan-kasaudhan-00a4b7388" class="social-circle">🌐</a>
+                        <a href="https://aaryan-kasaudhan.vercel.app/" class="social-circle">💼</a>
+                    </div>
+                </div>
+
+                <div class="bottom-box">
+                    <h4>TOTAL NUMBER OF VISITORS:</h4>
+                    <div class="visitor-badge">01</div>
+                </div>
+
+                <div class="bottom-box">
+                    <h4>OUR CONTACT</h4>
+                    <div class="contact-details">
+                        <p>📍Why needed 🤡 🤡</p>
+                        <p>📞 <strong>Mobile:</strong> 🤙🤙</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showMyInfo(event) {
+            if (event) event.preventDefault();
+
+            const name = document.getElementById("userName").value.trim();
+            const age = document.getElementById("userAge").value.trim();
+            const email = document.getElementById("userEmail").value.trim();
+            const course = document.getElementById("userCourse").value.trim();
+            const bio = document.getElementById("userBio").value.trim();
+
+            let gender = "Male 👨";
+            if (document.getElementById("genderFemale").checked) {
+                gender = "Female 👩";
+            } else if (document.getElementById("genderOther").checked) {
+                gender = "Other 👽";
+            }
+
+            document.getElementById("outName").innerHTML = `<span class="result-text">👤 ${name}</span>`;
+            document.getElementById("outAge").innerHTML = `<span class="result-text">🎂 ${age} years old</span>`;
+            document.getElementById("outEmail").innerHTML = `<span class="result-text">📧 ${email}</span>`;
+            document.getElementById("outCourse").innerHTML = `<span class="result-text">📚 ${course || "N/A"}</span>`;
+            document.getElementById("outGender").innerHTML = `<span class="result-text">${gender}</span>`;
+            document.getElementById("outBio").innerHTML = `<span class="result-text">📝 ${bio || "N/A"}</span>`;
+
+            document.getElementById("formCard").classList.add("hidden");
+            document.getElementById("displayCard").classList.remove("hidden");
+        }
+
+        function editDetails() {
+            document.getElementById("displayCard").classList.add("hidden");
+            document.getElementById("formCard").classList.remove("hidden");
+        }
+
+        function newSubmission() {
+            resetForm();
+            editDetails();
+        }
+
+        function resetForm() {
+            document.getElementById("studentForm").reset();
+
+            document.getElementById("outName").innerHTML = '<span class="empty-text">❓ Not provided</span>';
+            document.getElementById("outAge").innerHTML = '<span class="empty-text">❓ Not provided</span>';
+            document.getElementById("outEmail").innerHTML = '<span class="empty-text">❓ Not provided</span>';
+            document.getElementById("outCourse").innerHTML = '<span class="empty-text">❓ Not provided</span>';
+            document.getElementById("outGender").innerHTML = '<span class="empty-text">❓ Not provided</span>';
+            document.getElementById("outBio").innerHTML = '<span class="empty-text">❓ Not provided</span>';
+        }
+    </script>
+</body>
+
+</html>
